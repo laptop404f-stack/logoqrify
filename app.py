@@ -77,6 +77,9 @@ def robots():
 @app.route("/logoqrifyindexnow2026.txt")
 def indexnow_key():
     return Response("logoqrifyindexnow2026", mimetype="text/plain")
+@app.route("/privacy")
+def privacy():
+    return "LogoQRify Privacy Policy: we do not store or share your personal data or uploaded logos."
 if __name__ == "__main__":
     app.run(debug=True)
     
