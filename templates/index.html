@@ -40,30 +40,43 @@
     body {
         padding: 10px !important;
     }
-    .container, .main-box, .generator-wrapper, form {
+    div[style*="display: flex"], div[style*="display:flex"], form {
         flex-direction: column !important;
         width: 100% !important;
         max-width: 100% !important;
-        padding: 12px !important;
         box-sizing: border-box !important;
     }
-    .left-panel, .right-panel, #result_box {
+    div[style*="flex:"] {
         width: 100% !important;
-        margin: 15px 0 0 0 !important;
+        max-width: 100% !important;
+        margin-top: 15px !important;
         text-align: center !important;
     }
-    input[type="text"], input[type="url"], input[type="tel"], input[type="file"], textarea, select {
+    .tabs {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        justify-content: center !important;
+    }
+    .tabs button {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 8px 12px !important;
+    }
+    .preview-box, #result_box {
+        margin: 15px auto !important;
+    }
+    input[type="text"], input[type="url"], input[type="tel"], input[type="file"], textarea {
         width: 100% !important;
         font-size: 16px !important;
         box-sizing: border-box !important;
     }
-    button[type="submit"] {
+    .btn, button[type="submit"] {
         width: 100% !important;
         padding: 14px !important;
         font-size: 16px !important;
     }
 }
-
     </style>
 </head>
 <body>
