@@ -1,0 +1,32 @@
+name: Auto SEO Bot
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install groq requests
+      - name: Run SEO Bot
+        env:
+          groq_api_key: ${{ secrets.qroq_api_key }}
+          cf_acount_1: ${{ secrets.cf_acount_1 }}
+          cf_barear_1: ${{ secrets.cf_barear_1 }}
+          imgbb_api_key: ${{ secrets.imgbb_api_key }}
+        run: python bot.py
+      - name: Save new pages
+        run: |
+          git config user.name "AutoBot"
+          git config user.email "bot@github.com"
+          git add pages.json
+          git commit -m "Add new SEO pages" || exit 0
+          git push
