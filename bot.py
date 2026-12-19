@@ -56,5 +56,8 @@ for i in range(15):
         with open("pages.json", "w", encoding="utf-8") as f:
             json.dump(pages, f, indent=2, ensure_ascii=False)
         print("Naya page ban gaya:", f"http://127.0.0{slug}")
+        idx_url = "https://api.indexnow.org/indexnow"
+        page_link = "https://logoqrify.pythonanywhere.com/qr/" + slug
+        requests.post(idx_url, json={"host": "logoqrify.pythonanywhere.com","key": "logoqrifyindexnow2026","urlList": [page_link]}, timeout=10)
     except Exception as error:
         print("Error: ",error)
