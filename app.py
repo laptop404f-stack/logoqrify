@@ -74,6 +74,9 @@ def sitemap():
 @app.route("/robots.txt")
 def robots():
     return Response(f"User-agent: *\nAllow: /\nSitemap: {request.url_root}sitemap.xml", mimetype="text/plain")
+@app.route("/logoqrifyindexnow2026.txt")
+def indexnow_key():
+    return Response("logoqrifyindexnow2026", mimetype="text/plain")
 if __name__ == "__main__":
     app.run(debug=True)
     
