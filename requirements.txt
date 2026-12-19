@@ -1,0 +1,6 @@
+flask
+gunicorn
+qrcode
+pillow
+requests
+groq

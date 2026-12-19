@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ meta_title or "LogoQRify - Free Custom QR Code Generator with Logo" }}</title>
+<meta name="description" content="{{ meta_desc or 'Create free static QR codes with custom logo and colors in seconds. No signup required.' }}">
+
+{% if faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for f in faqs %}
+    {
+      "@type": "Question",
+      "name": "{{ f.q }}",
+      "acceptedAnswer": { "@type": "Answer", "text": "{{ f.a }}" }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+    <style>
+        html {scroll-behavior: smooth;}
+        body {font-family:Arial, Helvetica, sans-serif; background: #f0f2f5; text-align: center; margin:0; padding: 20px;}
+        .container {display: flex; max-width: 850px; margin: 20px auto; background:white;padding: 25px;border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 20px;}
+        .left {width: 60%;text-align: left;}
+        .right {width: 40%; background:#f8f9fa; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; align-items: center;justify-content: center;}
+        .tabs button {padding:7px 12px; margin-right:5px; border:1px solid #ccc; border-radius: 6px; cursor: pointer; background:#eee;}
+        .tabs button:hover, .tabs button.active { background:#1a73e8; color: white;}
+        input[type="text"], input[type="file"] {width:100%; padding: 10px;margin:10px 0;border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;}
+        .btn {width:100%; padding: 12px; background: #1a73e8; color: white; border:none; border-radius: 6px;font-size: 16px; cursor: pointer; margin-top: 10px;}
+        .preview-box {width: 180px; height: 180px; border: 2px dashed #ccc; display:flex; align-items: center; justify-content: center; border-radius: 8px; background: #ffffff;}
+        .qr-dots {width: 110px; height: 110px; background: #000000; border-radius: 6px;}
+        .bottom-box {max-width: 850px; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; text-align: left;}
+    </style>
+</head>
+<body>
+    <div style="max-width: 850px; margin: 0 auto 20px auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd;">
+    <a href="/" style="font-size: 20px; font-weight: bold; color: #1a73e8; text-decoration: none;">LogoQRify</a>
+    <div>
+        <a href="#generator" style="margin-left: 15px; color: #333; text-decoration: none; font-size: 14px;">Generator</a>
+        <a href="#how-it-works" style="margin-left: 15px; color: #333; text-decoration: none; font-size: 14px;">How it Works</a>
+        <a href="#popular-tools" style="margin-left: 15px; color: #333; text-decoration: none; font-size: 14px;">Popular QR Tools</a>
+        <a href="#faqs" style="margin-left: 15px; color: #333; text-decoration: none; font-size: 14px;">FAQs</a>
+    </div>
+</div>
+    <h1>LogoQRify - Create Your Free QR Code</h1>
+    <p>Generate custom QR codes with your logo and colors in seconds.</p>
+
+    <div class="container" id="generator">
+        <div class="left">
+            <div class="tabs">
+                <button type="button" class="active" onclick="setTab('link', 'Enter Website URL',this)">Link</button>
+                <button type="button" onclick="setTab('wifi', 'Enter Wi-Fi Name',this)">Wi-Fi</button>
+                <button type="button" onclick="setTab('whatsapp', 'Enter Whatsapp Number',this)">Whatsapp</button>
+                <button type="button" onclick="setTab('phone', 'Enter Phone Number',this)">Phone</button>
+                <button type="button" onclick="setTab('text', 'Enter some text...',this)">Text</button>
+            </div>
+
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="qr_type" id="qr_type" value="link"><br>
+                <input type="text" name="input_data" id="main_input" placeholder="Enter Website URL" required>
+                <input type="text" name="wifi_password" id="wifi_pass" placeholder="Enter Wi-Fi Password" style="display:none;">
+
+                <p>
+                    Border color  <input type="color" name="fill_color" value="#000000" oninput="document.getElementById('qr_dots').setAttribute('fill',this.value); showPreview();" onchange="showResult()">
+                    &nbsp;&nbsp;
+                    Background color  <input type="color" name="back_color" value="#ffffff" oninput="document.getElementById('pbox').style.background = this.value; showPreview();" onchange="showResult()">
+                </p><br>
+                
+                <div style="margin-top: 12px; font-width: bold; font-size:14px;">Choose your logo:</div>
+                <input type="file" name="logo" accept="image/*" style="margin-top: 4px;">
+                <button type="submit" class="btn"><strong>Generate QR Code</strong></button>
+            </form>
+        </div>
+
+        <div class="right">
+            {% if qr_file %}
+                <div id="result_box" style="margin-top: 20px; text-align: center;">
+                    <img id="final_qr" src="data:image/png;base64,{{ qr_file }}" width="200" style="border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"><br>
+                    
+                    <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+                        <a href="data:image/png;base64,{{ qr_file }}" download="LogoQRify.png" style="padding: 9px 16px; background: #10b981; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px;">PNG</a>
+                        <button type="button" onclick="downloadFormat('jpg')" style="padding: 9px 16px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">JPG</button>
+                        <button type="button" onclick="downloadFormat('svg')" style="padding: 9px 16px; background: #8b5cf6; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">SVG</button>
+                        <button type="button" onclick="downloadFormat('pdf')" style="padding: 9px 16px; background: #ef4444; color: white; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">PDF</button>
+                    </div>
+                </div>
+            {% endif %}
+            <div id="preview_area" {% if qr_file %}style="display:none;"{% endif %}>
+                <div class="preview-box" id="pbox" style="background: #ffffff; display: inline-flex; align-items: center; justify-content: center; width: 170px; height: 170px; padding: 15px; box-sizing: border-box;">
+                    <svg id="qr_dots" width="140" height="140" viewBox="0 0 21 21" fill="#000000">
+                        <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM14,0h7v7h-7zM15,1v5h5v-5zM16,2h3v3h-3zM0,14h7v7h-7zM1,15v5h5v-5zM2,16h3v3h-3zM8,1h2v2h-2zM11,2h2v3h-2zM8,5h3v2h-3zM1,9h3v2h-3zM6,8h2v4h-2zM9,9h4v3h-4zM15,8h2v3h-2zM18,9h3v2h-3zM9,14h3v2h-3zM14,14h3v3h-3zM18,15h3v4h-3zM9,18h4v3h-4z"/>
+                    </svg>
+                </div>
+                <p style="font-size: 13px; color:gray;">Preview</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setTab(type, hint, btn) {
+            document.getElementById('qr_type').value = type;
+            document.getElementById('main_input').value = '';
+            document.getElementById('wifi_pass').value = '';
+            document.getElementById('main_input').placeholder = hint;
+            document.getElementById('wifi_pass').style.display = (type === 'wifi') ? 'block' : 'none';
+            document.getElementById('wifi_pass').required = (type === 'wifi');
+
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (document.getElementById('result_box')) {
+                document.getElementById('result_box').remove();
+            }
+            document.getElementById('preview_area').style.display = 'block';
+        }
+
+        function showPreview() {
+            if (document.getElementById('result_box')) {
+                document.getElementById('result_box').style.display = 'none';
+            }
+            document.getElementById('preview_area').style.display = 'block';
+        }
+
+        function showResult() {
+            if (document.getElementById('result_box')) {
+                document.getElementById('preview_area').style.display = 'none';
+                document.getElementById('result_box').style.display = 'block';
+            }
+        }
+
+        function downloadFormat(fmt) {
+            const img = document.getElementById('final_qr');
+            const a = document.createElement('a');
+            if (fmt === 'svg') {
+                const svg = '<svg xmlns="http://' + 'www.w3.org/2000/svg" width="500" height="500"><image href="' + img.src + '" width="500" height="500"/></svg>';
+                a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+                a.download = 'LogoQRify.svg';
+                a.click();}
+            else if (fmt === 'pdf') {
+                const win = window.open('', '_blank');
+                win.document.write('<html><head><title>LogoQRify PDF</title></head><body style="display:flex;justify-content:center;align-items:center;height:100vh;margin:0;"><img src="' + img.src + '" style="width:320px;"></body></html>');
+                win.document.close();
+                setTimeout(() => { win.print(); }, 300);}
+            else {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth;
+                c.height = img.naturalHeight;
+                c.getContext('2d').drawImage(img, 0, 0);
+                a.href = c.toDataURL('image/jpeg', 0.95);
+                a.download = 'LogoQRify.jpg';
+                a.click();
+            }
+        }
+
+        if (window.history.replaceState) {window.history.replaceState(null, null, window.location.href);}
+    </script>
+
+    <div style="max-width: 850px; margin: 40px auto 15px auto;">
+    <h2 id="how-it-works">{{ page_title or "How to Create a Custom QR Code in 3 Easy Steps?" }}</h2>
+    <p style="color: #555;">{{ page_desc or "Generate high-resolution static QR codes with your logo and brand colors in seconds." }}</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; max-width: 850px; margin: 20px auto;">
+    <div style="background: white; flex: 1; min-width: 220px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: left;">
+        <h3 style="color: #1a73e8;">1. Select QR Type</h3>
+        <p>Choose Link, Wi-Fi, WhatsApp, Phone, or Short Text and enter your information.</p>
+        <a href="#generator" style="display: inline-block; margin-top: 8px; color: #1a73e8; font-width: bold; text-decoration: none; font-size: 14px;">Try it now</a>
+    </div>
+    <div style="background: white; flex: 1; min-width: 220px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: left;">
+        <h3 style="color: #1a73e8;">2. Pick Colors & Logo</h3>
+        <p>Customize foreground and background colors and upload your center logo.</p>
+        <a href="#generator" style="display: inline-block; margin-top: 8px; color: #1a73e8; font-width: bold; text-decoration: none; font-size: 14px;">Try it now</a>
+    </div>
+    <div style="background: white; flex: 1; min-width: 220px; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: left;">
+        <h3 style="color: #1a73e8;">3. Download PNG</h3>
+        <p>Click Generate and download your ready-to-print QR code instantly.</p>
+        <a href="#generator" style="display: inline-block; margin-top: 8px; color: #1a73e8; font-width: bold; text-decoration: none; font-size: 14px;">Try it now</a>
+    </div>
+</div>
+
+<div class="bottom-box" style="padding: 30px; line-height: 1.7; margin-top: 30px;">
+    {% if page_image %}
+        <img src="{{ page_image if page_image.startswith('http') else url_for('static',filename=page_image) }}" alt="{{ page_title }}"  style="width:100%; height: auto; object-fit:cover; border-radius:10px; margin-bottom:20px;">
+    {% endif %}
+
+    {% if article_text %}
+        <h2>{{ page_title }}</h2>
+        <p>{{ article_text }}</p>
+
+        <h2 id="faqs" style="margin-top: 25px;">Frequently Asked Questions (FAQs)</h2>
+        {% for f in faqs %}
+            <details style="margin-bottom: 14px; padding: 12px; background: #f8f9fa; border-radius: 8px; cursor: pointer;">
+                <summary><b>{{ f.q }}</b></summary>
+                <p>{{ f.a }}</p>
+            </details>
+        {% endfor %}
+    {% else %}
+        <h2>Why Use LogoQRify for Your Business & Personal Links?</h2>
+        <p>Static QR codes generated on LogoQRify never expire and require zero monthly fees. Whether you are sharing Wi-Fi with guests, printing restaurant menus, or adding a WhatsApp chat link to your business card, adding your brand logo increases trust and scan rates.</p>
+
+        <h2 id="faqs" style="margin-top: 25px;">Frequently Asked Questions (FAQs)</h2>
+        <details style="margin-bottom: 10px; cursor: pointer;">
+            <summary><b>Is LogoQRify completely free?</b></summary>
+            <p>Yes! You can create and download unlimited QR codes with custom colors and logos for free without creating an account.</p>
+        </details>
+        <details style="margin-bottom: 10px; cursor: pointer;">
+            <summary><b>Will my QR code scan reliably with a logo in the center?</b></summary>
+            <p>Yes, we use High Error Correction (Level H) so every iPhone and Android camera scans your QR code smoothly.</p>
+        </details>
+    {% endif %}
+</div>
+
+<div id="popular-tools" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+    <h3>Popular Free QR Code Tools</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+        <a href="/qr/wifi-qr-code-with-logo" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Wi-Fi QR Code with Logo</a>
+        <a href="/qr/whatsapp-qr-code-generator" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">WhatsApp Chat QR Code</a>
+        <a href="/qr/restaurant-menu-qr-code" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Restaurant Menu QR Code</a>
+        <a href="/qr/business-card-qr-code" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Business Card QR Code</a>
+        {% for item in related_pages %}
+            <a href="/qr/{{ item.slug }}" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">{{ item.title }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<footer style="margin: 30px 0 15px 0; color: #777; font-size: 14px;">
+    <p>© 2026 LogoQRify — Free Custom QR Code Generator.</p>
+</footer>
+</body>
+</html>
