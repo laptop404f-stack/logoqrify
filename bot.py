@@ -9,7 +9,7 @@ imgbb_key = os.getenv("imgbb_api_key")
 client = Groq(api_key=groq_api_key)
 pages = json.load(open("pages.json", "r", encoding="utf-8")) if os.path.exists("pages.json") else {}
 
-for i in range(4):
+for i in range(15):
     try:
         base = ["qr code for ","free qr code ","wifi qr ", "qr code generator ", "logo qr "," whatsapp qr ","qr code with logo ","create qr code ","make qr code ","custom qr code "]
         serch = random.choice(base) + random.choice("abcdefghijklmnopqrstuvwxyz")
