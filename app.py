@@ -91,9 +91,9 @@ def rss_feed():
     items = ""
     for slug, data in list(pages.items())[-20:]:
         if data.get("image"):
-            link = "https://logoqrify." + "https://pythonanywhere.com" + slug
+            link = "https://logoqrify.pythonanywhere.com/qr/" + slug
             items += f"""<item><title>{data['title']}</title><link>{link}</link><description>{data['desc']}</description><enclosure url="{data['image']}" type="image/png"/></item>"""
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>LogoQRify</title><link>https://pythonanywhere.com</link><description>Custom QR Codes</description>{items}</channel></rss>"""
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>LogoQRify</title><link>https://logoqrify.pythonanywhere.com</link><description>Custom QR Codes</description>{items}</channel></rss>"""
     return Response(xml, mimetype="application/xml")
 if __name__ == "__main__":
     app.run(debug=True)
