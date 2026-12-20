@@ -80,7 +80,7 @@ def indexnow_key():
     return Response("logoqrifyindexnow2026", mimetype="text/plain")
 @app.route("/sync-pages-99")
 def sync_pages():
-    os.system("cd /home/logorify/logoqrify && git pull && touch /var/www/logoqrify_pythonanywhere_com_wsgi.py")
+    os.system("cd /home/logoqrify/logoqrify && git fetch --all && git reset --hard origin/main")
     return "Synced!"
 @app.route("/privacy")
 def privacy():
