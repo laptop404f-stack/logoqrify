@@ -1,7 +1,7 @@
 from groq import Groq
 import json, os, re,requests,base64,random
 
-groq_api_key = os.getenv("qroq_api_key")
+groq_api_key = os.getenv("GROQ_API_KEY") or os.getenv("groq_api_key") or os.getenv("qroq_api_key")
 cf_acount_id = os.getenv("cf_acount_1")
 cf_barear_token = os.getenv("cf_barear_1")
 imgbb_key = os.getenv("imgbb_api_key")
