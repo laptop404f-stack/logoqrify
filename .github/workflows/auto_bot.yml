@@ -15,13 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install groq requests
+      - run: pip install groq requests qrcode pillow
       - name: Run SEO Bot
         env:
-          groq_api_key: ${{ secrets.qroq_api_key }}
-          cf_acount_1: ${{ secrets.cf_acount_1 }}
-          cf_barear_1: ${{ secrets.cf_barear_1 }}
-          imgbb_api_key: ${{ secrets.imgbb_api_key }}
+          groq_api_key: ${{ secrets.QROQ_API_KEY }}
+          cf_acount_1: ${{ secrets.CF_ACOUNT_1 }}
+          cf_barear_1: ${{ secrets.CF_BAREAR_1 }}
+          imgbb_api_key: ${{ secrets.IMGBB_API_KEY }}
         run: python bot.py
       - name: Save new pages
         run: |
