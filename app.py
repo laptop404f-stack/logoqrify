@@ -91,7 +91,7 @@ def rss_feed():
     with open("pages.json", "r", encoding="utf-8") as f:
         pages = json.load(f)
     items = ""
-    for slug, data in list(pages.items())[-20:]:
+    for slug, data in list(pages.items())[-60:]:
         img = data.get("image", "")
         if img:
             link = "https://logoqrify.pythonanywhere.com/qr/" + slug
