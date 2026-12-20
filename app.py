@@ -77,6 +77,10 @@ def robots():
 @app.route("/logoqrifyindexnow2026.txt")
 def indexnow_key():
     return Response("logoqrifyindexnow2026", mimetype="text/plain")
+@app.route("/sync-pages-99")
+def sync_pages():
+    os.system("cd /home/logorify/logoqrify && git pull && touch /var/www/logoqrify_pythonanywhere_com_wsgi.py")
+    return "Synced!"
 @app.route("/privacy")
 def privacy():
     return "LogoQRify Privacy Policy: we do not store or share your personal data or uploaded logos."
