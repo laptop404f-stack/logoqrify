@@ -2,6 +2,7 @@ from flask import Flask,render_template,request,redirect,url_for,session,Respons
 from qr_engine import make_qrcode
 import json,os,random
 
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 app = Flask(__name__)
 app.secret_key = "logoqrify_secret"
 
@@ -86,14 +87,19 @@ def privacy():
     return "LogoQRify Privacy Policy: we do not store or share your personal data or uploaded logos."
 @app.route("/rss.xml")
 def rss_feed():
+    import html
     with open("pages.json", "r", encoding="utf-8") as f:
         pages = json.load(f)
     items = ""
     for slug, data in list(pages.items())[-20:]:
-        if data.get("image"):
+        img = data.get("image", "")
+        if img:
             link = "https://logoqrify.pythonanywhere.com/qr/" + slug
-            items += f"""<item><title>{data['title']}</title><link>{link}</link><description>{data['desc']}</description><enclosure url="{data['image']}" type="image/png"/></item>"""
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>LogoQRify</title><link>https://logoqrify.pythonanywhere.com</link><description>Custom QR Codes</description>{items}</channel></rss>"""
+            t = html.escape(str(data.get("title", "")))
+            d = html.escape(str(data.get("desc", "")))
+            items += f"<item><title>{t}</title><link>{link}</link><description>{d}</description><enclosure url=\"{img}\" type=\"image/png\"/></item>"
+    home = "https://logoqrify.pythonanywhere.com"
+    xml = f"<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>LogoQRify</title><link>{home}</link><description>Custom QR Codes</description>{items}</channel></rss>"
     return Response(xml, mimetype="application/xml")
 if __name__ == "__main__":
     app.run(debug=True)
