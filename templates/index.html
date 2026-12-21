@@ -168,6 +168,23 @@ html, body { max-width: 100%; overflow-x: hidden; }
     border-radius: 16px !important;
     box-shadow: 0 8px 20px rgba(0,0,0,0.09) !important;
   }
+ a[href^="/qr/"] {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border: 1px solid #dbeafe !important;
+    border-left: 4px solid #2563eb !important;
+    border-bottom: 2px solid #93c5fd !important;
+    border-radius: 14px !important;
+    padding: 13px 16px !important;
+    margin-bottom: 10px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #1e40af !important;
+    text-align: left !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08) !important;
+  }  
 }
         
     </style>
@@ -353,11 +370,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <div id="popular-tools" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
     <h3>Popular Free QR Code Tools</h3>
     <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
-        <a href="/qr/wifi-qr-code-with-logo" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Wi-Fi QR Code with Logo</a>
-        <a href="/qr/whatsapp-qr-code-generator" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">WhatsApp Chat QR Code</a>
-        <a href="/qr/restaurant-menu-qr-code" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Restaurant Menu QR Code</a>
-        <a href="/qr/business-card-qr-code" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">Business Card QR Code</a>
-        {% for item in related_pages %}
+       {% for item in related_pages %}
             <a href="/qr/{{ item.slug }}" style="background: #eef4ff; color: #1a73e8; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-size: 14px;">{{ item.title }}</a>
         {% endfor %}
     </div>
