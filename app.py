@@ -91,13 +91,13 @@ def rss_feed():
     with open("pages.json", "r", encoding="utf-8") as f:
         pages = json.load(f)
     items = ""
-    for slug, data in list(pages.items())[-60:]:
+    for slug, data in list(pages.items())[-150:]:
         img = data.get("image", "")
         if img:
             link = "https://logoqrify.pythonanywhere.com/qr/" + slug
             t = html.escape(str(data.get("title", "")))
             d = html.escape(str(data.get("desc", "")))
-            items += f"<item><title>{t}</title><link>{link}</link><description>{d}</description><enclosure url=\"{img}\" type=\"image/png\"/></item>"
+            items += f"<item><title>{t}</title><link>{link}</link><guid>{link}</guid><description>{d}</description><enclosure url=\"{img}\" length=\"0\" type=\"image/png\"/></item>"
     home = "https://logoqrify.pythonanywhere.com"
     xml = f"<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>LogoQRify</title><link>{home}</link><description>Custom QR Codes</description>{items}</channel></rss>"
     return Response(xml, mimetype="application/xml")
