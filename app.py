@@ -69,7 +69,7 @@ def sitemap():
     urls = [f"<url><loc>{base}/</loc></url>"]
     for slug in pages:
         urls.append(f"<url><loc>{base}/qr/{slug}</loc></url>")
-    xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://sitemaps.org">' + "".join(urls) + "</urlset>"
+    xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>"
     return Response(xml, mimetype="application/xml")
 
 @app.route("/robots.txt")
