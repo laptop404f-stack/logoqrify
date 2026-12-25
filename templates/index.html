@@ -477,5 +477,21 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <footer style="margin: 30px 0 15px 0; color: #777; font-size: 14px;">
     <p>© 2026 LogoQRify — Free Custom QR Code Generator.</p>
 </footer>
+<script>
+(function() {
+  var lastTime = localStorage.getItem('pop_1h_time');
+  var now = Date.now();
+  if (!lastTime || (now - parseInt(lastTime)) > 3600000) {
+    document.addEventListener('click', function() {
+      localStorage.setItem('pop_1h_time', Date.now().toString());
+      var s = document.createElement('script');
+      s.src = 'https://al5sm.com/tag.min.js';
+      s.dataset.zone = '12565080';
+      document.body.appendChild(s);
+    }, { once: true });
+  }
+})();
+</script>
+    
 </body>
 </html>
