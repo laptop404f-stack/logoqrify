@@ -101,6 +101,15 @@ def rss_feed():
     home = "https://logoqrify.pythonanywhere.com"
     xml = f"<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>LogoQRify</title><link>{home}</link><description>Custom QR Codes</description>{items}</channel></rss>"
     return Response(xml, mimetype="application/xml")
+@app.route("/sw.js")
+def service_worker():
+    code = '''self.options = {
+    "domain": "5gvci.com",
+    "zoneId": 12565617
+}
+self.lary = ""
+importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')'''
+    return Response(code, mimetype="application/javascript")
 if __name__ == "__main__":
     app.run(debug=True)
     
