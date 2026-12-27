@@ -484,16 +484,17 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <script>
 (function() {
   var lastTime = localStorage.getItem('pop_1h_time');
-  var sessionDone = sessionStorage.getItem('pop_session_done');
   var now = Date.now();
-  if (!sessionDone && (!lastTime || (now - parseInt(lastTime)) > 3600000)) {
+  if (!lastTime || (now - parseInt(lastTime)) > 3600000) {
     document.addEventListener('click', function() {
       localStorage.setItem('pop_1h_time', Date.now().toString());
-      sessionStorage.setItem('pop_session_done', '1');
       var s = document.createElement('script');
       s.src = 'https://al5sm.com/tag.min.js';
       s.dataset.zone = '12565080';
       document.body.appendChild(s);
+      setTimeout(function() {
+        window.open = function() { return null; };
+      }, 1500);
     }, { once: true });
   }
 })();
