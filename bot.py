@@ -1,5 +1,5 @@
 from groq import Groq
-import json, os, re,requests,base64,random
+import json, os, re,requests,base64,random,time
 
 groq_api_key = os.getenv("GROQ_API_KEY") or os.getenv("groq_api_key") or os.getenv("qroq_api_key")
 cf_acount_id = os.getenv("cf_acount_1")
@@ -44,7 +44,7 @@ for i in range(20):
         img_prompt = data.pop("img_prompt", f"Realistic photo of {data['keyword']} on a smartphone")
         cf_url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acount_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
         res_img = requests.post(cf_url, headers={"Authorization": f"Bearer {cf_barear_token}"}, json={"prompt": img_prompt})
-
+        time.sleep(10)
         data["image"] = ""
         if res_img.status_code == 200 and "result" in res_img.json():
             b64 = res_img.json()["result"]["image"]
