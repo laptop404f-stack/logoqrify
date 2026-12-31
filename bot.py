@@ -52,7 +52,7 @@ for i in range(20):
             data["image"] = imgbb.json()["data"]["url"]
                   
         related = random.sample(purane_links, min(4, len(purane_links)))
-        data["article"] += "\n\nRelated QR Code Tools:\n" + "\n".join([f" {s.replace('-', ' ').title()}: https://logoqrify.pythonanywhere.com{s}" for s in related])
+        data["article"] += "\n\nRelated QR Code Tools:\n" + "\n".join([f" {s.replace('-', ' ').title()}: https://logoqrify.pythonanywhere.com/qr/{s}" for s in related])
         
         pages[slug] = data
 
