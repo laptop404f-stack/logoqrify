@@ -25,8 +25,8 @@ for i in range(20):
         Step 2: Return ONLY valid JSON with these exact keys:
         "keyword": "3 to 5 words clean keyword",
         "title": "SEO title under 60 chars",
-        "desc": "150 char meta description",
-        "article": "200 words practical guide matching ONLY our features (Link, Wi-Fi, WhatsApp, Phone, Text, Custom Colors, Center Logo, (PNG,JPG,SVG,PDF) download)",
+        "desc": "write a complete, engaging 155-to-165 character SEO meta description with action words for this exact QR code tool",
+        "article": "350-to-400 words practical guide matching ONLY our features (Link, Wi-Fi, WhatsApp, Phone, Text, Custom Colors, Center Logo, (PNG,JPG,SVG,PDF) download)",
         "img_prompt": "Think creatively about the exact keyword above and write a completely unique, realistic 25-word DSLR photography prompt showing a real-world scene where that specific QR code is used (do NOT repeat objects; invent a fresh scene for every keyword—such as a smartphone WhatsApp chat screen, cozy cafe Wi-Fi wooden table tent, retail shop payment counter acrylic standee, luxury matte business card, restaurant leather menu folder, wedding invitation card, gym membership pass, product packaging box, event concert wristband, storefront glass sticker, laptop lid decal, delivery parcel box, hotel room keycard holder, real estate yard sign, or classroom poster) featuring a crisp custom QR code with center logo, natural depth of field, studio lighting, no text clutter, no watermarks",
         "faqs": [{{"q": "question", "a": "answer"}}, ... 5 FAQs total]"""
 
