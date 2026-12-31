@@ -51,9 +51,6 @@ for i in range(20):
             imgbb = requests.post("https://api.imgbb.com/1/upload",data={"key": imgbb_key , "image": b64})
             data["image"] = imgbb.json()["data"]["url"]
                   
-        related = random.sample(purane_links, min(4, len(purane_links)))
-        data["article"] += "\n\nRelated QR Code Tools:\n" + "\n".join([f" {s.replace('-', ' ').title()}: https://logoqrify.pythonanywhere.com/qr/{s}" for s in related])
-        
         pages[slug] = data
 
         with open("pages.json", "w", encoding="utf-8") as f:
